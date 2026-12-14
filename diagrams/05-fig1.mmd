@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> OBSERVED
+  OBSERVED --> CANDIDATE: proposed as hypothesis
+  CANDIDATE --> VALIDATED: StackAlign gate PASS
+  CANDIDATE --> REJECTED: gate REJECT
+  VALIDATED --> APPROVED: human approval (Brain-C)
+  VALIDATED --> REJECTED: new contrary evidence
+  APPROVED --> [*]
+  REJECTED --> [*]

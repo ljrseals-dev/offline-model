@@ -1,0 +1,9 @@
+flowchart LR
+  cmd[generated command/artifact] --> G{Host gate: allowlist?}
+  G -- no --> X[REJECT, log]
+  G -- yes --> VM[microVM: no network, RO root]
+  VM --> V{Verification gates}
+  V -- PASS --> P[mark VALIDATED]
+  V -- RETRY --> cmd
+  V -- REJECT --> X
+  G & VM & V --> L[(ledger)]

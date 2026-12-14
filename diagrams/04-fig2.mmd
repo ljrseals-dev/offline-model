@@ -1,0 +1,7 @@
+flowchart TD
+  S{Goal?} -->|Understand| R[Read MLA/MoE papers, run a small MoE]
+  S -->|Run big model| B{Budget}
+  B -->|>15k, 400+ GB RAM| K[KTransformers Q4 hybrid]
+  B -->|<5k| D[API for data gen -> distill to 7-32B -> run locally]
+  S -->|Fine-tune| F[Generate -> filter by verifier -> SFT 7-32B -> eval vs teacher]
+  S -->|Offline agent| A[Small model + StackAlign + memory + ledger]

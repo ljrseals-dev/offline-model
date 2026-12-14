@@ -1,0 +1,7 @@
+flowchart TD
+  x[token hidden state] --> g[router: gate scores]
+  x --> s[shared expert: always active]
+  g --> top[top-8 of 256 routed experts]
+  top --> e1[E_a] & e2[E_b] & e3[E_k]
+  s & e1 & e2 & e3 --> w[weighted sum]
+  w --> y[output]

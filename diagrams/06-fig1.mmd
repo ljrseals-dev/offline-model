@@ -1,0 +1,25 @@
+sequenceDiagram
+  participant H as Human
+  participant C as Brain-C
+  participant R as genius-brain
+  participant L as Brain-L
+  participant S as StackAlign
+  participant G as Ledger
+  H->>C: request
+  C->>R: TaskEnvelope
+  R-->>C: GearDecision (advice)
+  C->>G: route_advice
+  C->>L: dispatch (accepted/overridden gear)
+  loop up to 3 escalations
+    L->>S: artifact
+    S-->>L: PASS or REJECT + evidence
+    L->>G: attempt_outcome
+    alt REJECT
+      L->>R: escalate
+      R-->>L: higher gear
+      L->>G: gear_change
+    end
+  end
+  L-->>C: artifact + evidence (or halt)
+  C->>G: approval
+  C->>H: deliver or return with reasoning

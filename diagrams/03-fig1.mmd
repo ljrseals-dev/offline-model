@@ -1,0 +1,10 @@
+gantt
+  title Conceptual pipeline utilization (not to scale)
+  dateFormat X
+  axisFormat %s
+  section Conventional
+  Forward  :0, 4
+  Idle bubble :crit, 4, 3
+  Backward :7, 4
+  section Bidirectional (DualPipe-style)
+  Forward + backward interleaved :0, 8

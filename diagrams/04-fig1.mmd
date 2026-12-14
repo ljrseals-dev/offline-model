@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph GPU[GPU: VRAM ~14 GB+]
+    att[MLA attention] --> sh[shared expert] --> rt[router top-8]
+    kv[(latent KV cache)]
+  end
+  subgraph CPU[CPU + DRAM ~400 GB class]
+    ex[(routed experts, 4-bit)]
+    k[AMX / AVX-512 expert kernels]
+    ex --> k
+  end
+  rt -- activations only --> k
+  k -- expert outputs --> att
+  note[Bottleneck: CPU DRAM bandwidth and cores]:::n
+  classDef n fill:#fff,stroke:#999,stroke-dasharray:3

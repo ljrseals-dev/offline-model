@@ -1,0 +1,9 @@
+flowchart LR
+  subgraph MHA[Standard MHA]
+    h1[hidden state] --> k1[K per head] --> c1[(cache: K,V full)]
+    h1 --> v1[V per head] --> c1
+  end
+  subgraph MLA[Multi-head Latent Attention]
+    h2[hidden state] --> dn[down-project W_DKV] --> lat[(cache: latent c_KV, small)]
+    lat --> up[up-project W_UK, W_UV on demand] --> att[attention]
+  end

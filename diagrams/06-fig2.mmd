@@ -1,0 +1,5 @@
+flowchart LR
+  g[GENESIS 000..0] --> r0[Record 0: prev=GENESIS, sha=H0]
+  r0 --> r1[Record 1: prev=H0, sha=H1]
+  r1 --> r2[Record 2: prev=H1, sha=H2]
+  r2 --> head[(HEAD: H2) anchored externally]

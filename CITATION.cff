@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Individualized Engineering of Large Language Models"
+authors:
+  - family-names: Seals
+    given-names: Lewis James
+    name-suffix: Jr.
+publisher: {name: "LEWIS Seals Publishing L3C"}
+date-released: 2026-12-14
+license: CC-BY-4.0
+repository-code: "https://github.com/ljrseals-dev/offline-llm-engineering-book"

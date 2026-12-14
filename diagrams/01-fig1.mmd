@@ -1,0 +1,12 @@
+flowchart TD
+  A[Human request] --> B[Brain-C: policy, risk class, approval]
+  B --> C[genius-brain: advisory gear router]
+  C --> B
+  B --> D[Brain-L: generate candidates]
+  D <--> M[(5-Senses memory: facts + episodes)]
+  D --> E[StackAlign: microVM + gates]
+  E -- REJECT + evidence --> C
+  E -- PASS + evidence --> B
+  D --> I[Local inference engine: llama.cpp / KTransformers]
+  B & C & E --> L[(Provenance ledger: SHA-256 hash chain)]
+  B --> H[Human approval and delivery]
