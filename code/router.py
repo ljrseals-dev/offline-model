@@ -45,12 +45,28 @@ def route_task(risk: RiskClass, token_budget: int, sensitivity_delta: float | No
 
 
 class SensitivityMap:
+    """Paired-run quality scores per task-feature key; JSON-serializable."""
     def __init__(self, min_pairs: int = 3):
         self.min_pairs, self.h = min_pairs, {}
 
     def record_pair(self, key: str, low: float, mx: float) -> None:
-        self.h.setdefault(key, []).append(mx - low)
+        self.h.setdefault(key, []).append((float(low), float(mx)))
 
     def predict(self, key: str) -> float | None:
-        d = self.h.get(key, [])
-        return sum(d) / len(d) if len(d) >= self.min_pairs else None
+        p = self.h.get(key, [])
+        return sum(m - l for l, m in p) / len(p) if len(p) >= self.min_pairs else None
+
+    def to_snapshot(self) -> dict:
+        return {"min_pairs": self.min_pairs,
+                "entries": {k: {"low": [l for l, _ in p], "max": [m for _, m in p]} for k, p in self.h.items()}}
+
+    @classmethod
+    def from_snapshot(cls, data: dict) -> "SensitivityMap":
+        sm = cls(int(data.get("min_pairs", 3)))
+        for k, v in data.get("entries", {}).items():
+            lo, mx = v["low"], v["max"]
+            if len(lo) != len(mx) or not all(0.0 <= x <= 1.0 for x in lo + mx):
+                raise ValueError(f"invalid entry {k!r}: unequal lengths or scores outside [0,1]")
+            for l, m in zip(lo, mx):
+                sm.record_pair(k, l, m)
+        return sm

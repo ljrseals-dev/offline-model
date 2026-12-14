@@ -1,3 +1,5 @@
+<p align="center"><img src="cover/cover.png" alt="Book cover: Individualized Engineering of Large Language Models" width="420"></p>
+
 # Individualized Engineering of Large Language Models
 ### Hardware-Aware Architecture, Verified Pipelines, and Offline Inference
 
@@ -17,6 +19,7 @@ An open academic book for individuals building offline AI projects. Every chapte
 | 6 | DualBrain, genius-brain, and the provenance ledger |
 | 7 | Build plan, testing, audit, conclusion |
 | 8 | Worked example and red-team checklist |
+| 9 | Model weights, provenance, and JSON |
 | A | Corrections log and repository map |
 
 ## Build

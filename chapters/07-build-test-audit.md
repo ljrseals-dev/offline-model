@@ -63,5 +63,6 @@ What remains out of reach is equally clear: pre-training frontier models and mat
 | `code/stackalign_gate.py` | Fail-closed host gate |
 | `code/router.py`, `ledger.py` | genius-brain routing and provenance |
 | `code/llamacpp_provider.py` | Inference port adapter |
+| `code/weights_provenance.py` | Weight hashing, strict JSON validation |
 | `code/tests/` | pytest suite |
 | Related repos | ljrseals-dev/5-Senses, StackAlign, reimagined-fiesta |
